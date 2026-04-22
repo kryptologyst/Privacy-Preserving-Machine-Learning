@@ -1,0 +1,94 @@
+# Default configuration for Privacy-Preserving Machine Learning
+
+# Data configuration
+data:
+  dataset: "synthetic"
+  dataset_type: "classification"  # classification, regression, medical, financial
+  n_samples: 1000
+  n_features: 10
+  n_classes: 2
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  random_seed: 42
+  anonymize_pii: true
+  pii_salt: "privacy_salt_2024"
+
+# Model configuration
+model:
+  type: "mlp"  # mlp, cnn
+  input_size: 10
+  hidden_sizes: [64, 32]
+  output_size: 2
+  dropout: 0.1
+  activation: "relu"
+  batch_norm: false
+
+# Training configuration
+training:
+  batch_size: 32
+  learning_rate: 0.01
+  n_epochs: 10
+  early_stopping_patience: 5
+  optimizer: "sgd"  # sgd, adam, rmsprop
+  scheduler: null
+  weight_decay: 0.0
+
+# Privacy configuration
+privacy:
+  enabled: true
+  method: "differential_privacy"  # differential_privacy, federated_learning, both
+  
+  # Differential Privacy settings
+  differential_privacy:
+    epsilon: 1.0
+    delta: 1e-5
+    noise_multiplier: 1.0
+    max_grad_norm: 1.0
+    target_epsilon: 1.0
+  
+  # Federated Learning settings
+  federated_learning:
+    n_clients: 10
+    client_fraction: 0.3
+    local_epochs: 1
+    aggregation: "fedavg"  # fedavg, fedprox
+    communication_rounds: 10
+
+# Evaluation configuration
+evaluation:
+  metrics: ["accuracy", "auc", "privacy_risk"]
+  membership_inference: true
+  privacy_utility_analysis: true
+  cross_validation: false
+  n_folds: 5
+
+# Logging configuration
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  save_models: true
+  save_artifacts: true
+  log_privacy_events: true
+
+# Device configuration
+device:
+  auto_detect: true
+  device_type: "auto"  # auto, cuda, mps, cpu
+  mixed_precision: false
+
+# Output configuration
+output:
+  save_dir: "outputs"
+  save_plots: true
+  save_reports: true
+  plot_format: "png"  # png, pdf, svg
+  report_format: "html"  # html, pdf, txt
+
+# Security configuration
+security:
+  input_validation: true
+  output_sanitization: true
+  audit_logging: true
+  pii_redaction: true
+  max_file_size_mb: 100
